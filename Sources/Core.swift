@@ -18,9 +18,9 @@ struct Resource: Codable, Identifiable, Hashable {
 
     var title: String { attributes?.name ?? "" }
     var artist: String { attributes?.artistName ?? "" }
-    var params: MPMusicPlayParameters? {
+    var params: MPMusicPlayerPlayParameters? {
         guard let p = attributes?.playParams, let id = p.id, let kind = p.kind else { return nil }
-        return MPMusicPlayParameters(dictionary: ["id": id, "kind": kind])
+        return MPMusicPlayerPlayParameters(dictionary: ["id": id, "kind": kind])
     }
     func art(_ s: Int) -> URL? {
         guard let u = attributes?.artwork?.url else { return nil }
